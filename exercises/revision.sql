@@ -697,3 +697,40 @@ SELECT firstname, lastname FROM customers
 EXCEPT 
 SELECT firstname, lastname FROM employees;
 
+SELECT 
+	CONCAT(firstname,'-', country) AS name_country,
+	LOWER(firstname) low_name,
+    UPPER(firstname) up_name
+FROM customers;
+
+SELECT firstname, LENGTH(firstname) AS len_name
+FROM customers;
+#OR
+SELECT firstname
+FROM customers
+WHERE firstname != TRIM(firstname);
+
+SELECT 
+	firstname,
+    LENGTH(firstname) AS len_name,
+    LENGTH(TRIM(firstname)) AS len_trim_name,
+    LENGTH(firstname) - LENGTH(TRIM(firstname)) AS flag
+FROM customers;
+
+SELECT
+	'123-456-7890' phone_num,
+    REPLACE('123-456-7890', '-', '') AS new_val,
+    'report.txt' file_name,
+    REPLACE('report.txt', '.txt', '.csv') new_file_name;
+
+SELECT 
+	firstname,
+	LEFT(TRIM(firstname), 2) AS first_2_char,
+    RIGHT(TRIM(firstname), 2) AS last_2_char
+FROM customers;
+
+SELECT 
+	firstname,
+    SUBSTRING(TRIM(firstname), 2) #OR SUBSTRING(firstname, 2, LENGTH(firstname))
+FROM customers;
+
