@@ -734,3 +734,36 @@ SELECT
     SUBSTRING(TRIM(firstname), 2) #OR SUBSTRING(firstname, 2, LENGTH(firstname))
 FROM customers;
 
+SELECT 
+	DATE_FORMAT(orderdate, '%M') AS orders_per_month,
+	COUNT(orderid) AS order_count
+FROM orders
+GROUP BY 1; #OR orders_per_year OR again do MONTH(orderdate);
+
+SELECT
+	DATE_FORMAT(orderdate, '%M') AS month_orders,
+    COUNT(orderid) AS ordercount
+FROM orders
+WHERE MONTH(orderdate) = 2
+GROUP BY 1;
+
+SELECT 
+	CONCAT('Day ', DATE_FORMAT(creationtime, '%a %b '), 'Q', QUARTER(creationtime), ' ',
+	YEAR(creationtime), ' ', DATE_FORMAT(creationtime, '%h:%i:%S %p')) AS ct_format
+FROM orders;
+
+SELECT firstname, TIMESTAMPDIFF(YEAR, birthdate, CURDATE()) AS employee_age
+FROM employees;
+
+SELECT 
+	DATE_FORMAT(orderdate, '%M') AS month,
+    CONCAT(ROUND(AVG(DATEDIFF(shipdate, orderdate)), 1), ' ', 'Days') AS avg_shipping_duration
+FROM ORDERS
+GROUP BY 1;
+
+SELECT
+	orderid, 
+    orderdate,
+    LAG(orderdate) OVER (ORDER BY orderdate) AS prev_order,
+    DATEDIFF(orderdate, LAG(orderdate) OVER (ORDER BY orderdate)) AS day_diff
+FROM orders;
